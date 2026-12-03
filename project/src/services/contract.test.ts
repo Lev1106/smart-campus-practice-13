@@ -80,7 +80,7 @@ describe("Smart Campus contract — T1–T8 (fictional data, now = 10:15 AM)", (
     const res = checkAvailability(r1, 960, 1081, CURRENT_MIN, sampleBookings);
     expect(res.status).toBe("unavailable");
     if (res.status === "unavailable") {
-      expect(res.reason).toBe("Requested duration is 2 hr 1 min. Maximum allowed is 2 hours (120 min).");
+      expect(res.reason).toBe("This room can only be booked for up to 2 hours at a time. Your requested duration is 2 hr 1 min (121 min), which is 1 min over the limit. Please shorten your booking to 120 minutes or less.");
     }
   });
 

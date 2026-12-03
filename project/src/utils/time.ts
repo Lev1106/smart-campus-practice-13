@@ -81,7 +81,7 @@ function formatReason(
     case "START_AFTER_NOW":
       return `Start time must be after the current time (${minutesToDisplay(currentMin)}).`;
     case "TOO_LONG":
-      return `Requested duration is ${formatDuration(decision.duration)}. Maximum allowed is 2 hours (${MAX_BOOKING_MINUTES} min).`;
+      return `This room can only be booked for up to 2 hours at a time. Your requested duration is ${formatDuration(decision.duration)} (${decision.duration} min), which is ${decision.duration - MAX_BOOKING_MINUTES} min over the limit. Please shorten your booking to 120 minutes or less.`;
     case "ROOM_BLOCKED":
       return "This room is currently blocked and unavailable for booking.";
     case "OVERLAP": {

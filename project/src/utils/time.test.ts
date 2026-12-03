@@ -303,7 +303,7 @@ describe("checkAvailability — regression: exact reasons per AC", () => {
     const result = checkAvailability(openRoom, 960, 1081, CURRENT_MIN, bookings);
     expect(result).toEqual({
       status: "unavailable",
-      reason: "Requested duration is 2 hr 1 min. Maximum allowed is 2 hours (120 min).",
+      reason: "This room can only be booked for up to 2 hours at a time. Your requested duration is 2 hr 1 min (121 min), which is 1 min over the limit. Please shorten your booking to 120 minutes or less.",
     });
   });
 
