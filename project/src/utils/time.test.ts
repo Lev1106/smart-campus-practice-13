@@ -112,6 +112,7 @@ describe("checkAvailability — AC2: 120-minute limit", () => {
     expect(result.status).toBe("unavailable");
     if (result.status === "unavailable") {
       expect(result.reason).toContain("3 hr");
+      expect(result.reason).toContain("60 min over the limit");
     }
   });
 

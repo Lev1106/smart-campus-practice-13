@@ -1,3 +1,41 @@
+# Background Agent Task — Issue #2: 121-minute validation test
+
+Task #08 scope clarification based on Demchenko Alexander’s original agent plan. This is a hypothetical task, not an executed agent run.
+
+## 1. Goal and acceptance criteria
+
+Use the Smart Campus repository `Lev1106/smart-campus-practice-13`. Start from `fix/duration-feedback` at `0c87085` (before the tester's contribution). Create an isolated branch `test/duration-121-validation`. Add a UI-level regression test for Issue #2 without duplicating existing unit and contract tests.
+
+Use fictional fixtures only: Engineering Hall 101, demo time 10:15 AM. Check 16:00–18:01 (121 minutes): Unavailable, the correct duration message including `1 min over the limit`, and the requested interval. Check 16:00–18:00 (120 minutes): Available. Booking data and decisions must stay unchanged.
+
+## 2. Allowed files and commands
+
+Read only the relevant source, test and configuration files; do not read credentials or `.env` files. Edit only `project/src/App.test.tsx`. Store test logs outside the repository in `/tmp/logs`.
+
+Allowed commands: `git status`, `git log`, `git diff`, `git switch -c test/duration-121-validation`, `npm ci --ignore-scripts`, `npm test`, `npm run typecheck`, `git add project/src/App.test.tsx`, `git commit`, `git push -u origin test/duration-121-validation`, and `gh pr create --draft --base fix/duration-feedback --head test/duration-121-validation`. Read-only inspection commands are allowed within the repository, excluding secrets. Run npm commands from `project/`.
+
+## 3. Runtime and sandbox
+
+Use an isolated disposable Node.js 22 container or VM. Total runtime: 20 minutes; each command: 5 minutes; at most 3 attempts. Write access only to the cloned repository and `/tmp`. Network access only to npm and GitHub. GitHub permissions limited to pushing the agent branch and opening a draft PR. No admin or merge permissions.
+
+## 4. Forbidden actions
+
+No secrets, credentials, production systems, real booking data, deployment, unrelated edits, weakened tests, direct pushes to main or the base branch, force pushes, or merges. Stop and report any blocker or timeout.
+
+## 5. Required outputs
+
+Return the branch name, focused diff, exact baseline and final test logs, and a draft PR linked to Issue #2. Report failures honestly. Do not claim a test passed without running it.
+
+## 6. Human approval and rollback
+
+A human reviews the diff and test logs, reruns tests, and approves before any merge. If checks fail, leave the PR open. Before merge, discard the isolated changes or close the draft PR. After merge, use a reviewed revert PR and rerun the tests. Never rewrite main history.
+
+---
+
+## Supplement: original review-fix task
+
+The following is the original separate plan for resolving AI review findings; it is not the Issue #2 agent task required by Task #08.
+
 # Background Agent Task — fix review findings for PR #3
 
 > Note: the previous review answer contained only findings, not a ready background-agent task.

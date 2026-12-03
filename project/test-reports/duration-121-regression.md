@@ -1,7 +1,7 @@
 # Test Report — Regression for 121-minute request
 
 - **Project:** Smart Campus Room Availability Checker
-- **Repository / branch:** Lev1106/smart-campus-practice-13 @ `fix/duration-feedback` (HEAD `0c87085`)
+- **Repository / branch:** Lev1106/smart-campus-practice-13 @ `fix/duration-feedback` (test baseline `0c87085`; regression contribution `ffc3270`)
 - **Role:** developer and tester — Malik Aslan
 - **Date:** 2026-12-03
 - **Environment:** Node + Vitest 1.6.1 (jsdom), fictional sample data, demo "now" = 10:15 AM (615 min)
@@ -19,6 +19,8 @@
 | **0 min on a blocked room; 120 min adjacent on both sides; 120 min with overlap / blocked** | — none — | **Added (D1, D2, D6, D7)** |
 
 ## 2. Change
+
+This section describes the tester’s contribution only (`ffc3270`), not the full PR. The earlier message update and changes to existing tests are in commit `4e505d6`.
 
 - **Added:** `project/src/services/durationRegression.test.ts` (8 tests: D1–D8).
 - **Not changed:** booking logic (`availability.ts`, `time.ts`), sample data (`sampleData.ts`), UI, existing tests.
@@ -66,4 +68,4 @@ In a temporary copy of the project (not the repo), the `TOO_LONG` check in `avai
 - Existing suites (incl. contract T5): **still pass** — they cannot detect this regression.
 - New suite: **D3, D4, D5 fail** (expected TOO_LONG, received OVERLAP / ROOM_BLOCKED).
 
-Conclusion: the new test covers a regression the existing tests miss. The repository code was not modified.
+Conclusion: the new test covers a regression the existing tests miss. The temporary mutation was not committed to the repository.
