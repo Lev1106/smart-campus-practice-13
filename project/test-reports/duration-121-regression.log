@@ -1,0 +1,51 @@
+$ npx vitest run src/services/durationRegression.test.ts --reporter=verbose
+
+ RUN  v1.6.1 /home/claude/repo/project
+
+ ✓ src/services/durationRegression.test.ts > Regression — 121-minute request vs overlap, blocked and adjacent rules > 'D1': '0 min on a blocked room → ZERO_OR_REV…'
+ ✓ src/services/durationRegression.test.ts > Regression — 121-minute request vs overlap, blocked and adjacent rules > 'D2': '120 min adjacent on both sides (Physi…'
+ ✓ src/services/durationRegression.test.ts > Regression — 121-minute request vs overlap, blocked and adjacent rules > 'D3': '121 min running 1 min into Office Hou…'
+ ✓ src/services/durationRegression.test.ts > Regression — 121-minute request vs overlap, blocked and adjacent rules > 'D4': '121 min starting 1 min inside Physics…'
+ ✓ src/services/durationRegression.test.ts > Regression — 121-minute request vs overlap, blocked and adjacent rules > 'D5': '121 min on a blocked room (660–781) →…'
+ ✓ src/services/durationRegression.test.ts > Regression — 121-minute request vs overlap, blocked and adjacent rules > 'D6': '120 min covering Physics Lab (720–840…'
+ ✓ src/services/durationRegression.test.ts > Regression — 121-minute request vs overlap, blocked and adjacent rules > 'D7': '120 min on a blocked room (660–780) →…'
+ ✓ src/services/durationRegression.test.ts > Regression — 121-minute request vs overlap, blocked and adjacent rules > D8: existing bookings unchanged after D1–D7 (values, order, object identity)
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  15:07:17
+   Duration  855ms (transform 84ms, setup 131ms, collect 56ms, tests 4ms, environment 391ms, prepare 72ms)
+
+exit=0
+
+$ npm test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v1.6.1 /home/claude/repo/project
+
+ ✓ src/utils/time.test.ts  (45 tests) 6ms
+ ✓ src/services/availability.test.ts  (35 tests) 5ms
+ ✓ src/services/contract.test.ts  (8 tests) 3ms
+ ✓ src/services/explanationAdapter.test.ts  (14 tests) 14ms
+ ✓ src/services/durationRegression.test.ts  (8 tests) 3ms
+ ✓ src/App.test.tsx  (4 tests) 366ms
+ ✓ src/components/ResultBanner.test.tsx  (4 tests) 35ms
+ ✓ src/components/Timeline.test.tsx  (4 tests) 50ms
+ ✓ src/components/ExplanationPanel.test.tsx  (5 tests) 116ms
+
+ Test Files  9 passed (9)
+      Tests  127 passed (127)
+   Start at  15:07:18
+   Duration  6.95s (transform 268ms, setup 835ms, collect 461ms, tests 598ms, environment 3.47s, prepare 508ms)
+
+exit=0
+
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+exit=0
