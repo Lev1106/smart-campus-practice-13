@@ -80,8 +80,14 @@ function formatReason(
       return "Start time must be earlier than end time.";
     case "START_AFTER_NOW":
       return `Start time must be after the current time (${minutesToDisplay(currentMin)}).`;
-    case "TOO_LONG":
-      return `Requested duration is ${formatDuration(decision.duration)}. Maximum allowed is 2 hours (${MAX_BOOKING_MINUTES} min).`;
+    case "TOO_LONG": {
+      const limit = MAX_BOOKING_MINUTES;
+      const hours = limit / 60;
+      const limitText = limit % 60 === 0
+        ? `${hours} ${hours === 1 ? "hour" : "hours"}`
+        : `${limit} minutes`;
+      return `This room can only be booked for up to ${limitText} at a time. Your requested duration is ${formatDuration(decision.duration)} (${decision.duration} min), which is ${decision.duration - limit} min over the limit. Please shorten your booking to ${limit} minutes or less.`;
+    }
     case "ROOM_BLOCKED":
       return "This room is currently blocked and unavailable for booking.";
     case "OVERLAP": {
